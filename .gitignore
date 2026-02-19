@@ -32,16 +32,23 @@ wheels/
 # macOS
 .DS_Store
 
-# Model files (optional - uncomment if models are too large for GitHub)
-# *.pkl
-# *.pth
-# *.h5
-# *.model
+# Large Model Files (DO NOT PUSH - Too large for GitHub)
+*.pkl
+*.pth
+*.h5
+*.model
+*.ckpt
+*.pth.tar
 
-# Data files (optional - keep if needed for reproducibility)
+# Large Data Files (DO NOT PUSH - Use Git LFS if needed)
+# Uncomment if you don't want to push data files
 # *.csv
+# train.csv
+# test.csv
+# train_processed.csv
+# test_processed.csv
 
-# LaTeX auxiliary files
+# LaTeX auxiliary files (DO NOT PUSH - Generated files)
 *.aux
 *.log
 *.out
@@ -49,8 +56,34 @@ wheels/
 *.synctex.gz
 *.fls
 *.fdb_latexmk
+*.fdb_latexmk
+*.bbl
+*.blg
+*.bcf
+*.run.xml
 
 # Environment
 venv/
 env/
 ENV/
+.venv
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# IDE files
+*.sublime-project
+*.sublime-workspace
+
+# Diagnostic/analysis files (optional - uncomment if you don't want to push)
+# diagnose_test_performance.py
+# verify_test_accuracy.py
+# analyze_amenity_score.py
