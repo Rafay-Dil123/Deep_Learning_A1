@@ -1,0 +1,61 @@
+
+ALGORITHM: Gradient-Based Feature Attribution Implementation
+
+INPUT: 
+    - Trained PyTorch model M
+    - Training dataset D = {(x^(i), y^(i))}_{i=1}^{N}
+    - Feature names F = {f_1, f_2, ..., f_d}
+
+OUTPUT:
+    - Feature importance scores I = {I_1, I_2, ..., I_d}
+    - Ranked feature list
+
+PROCEDURE:
+
+1. INITIALIZATION:
+   - Set model M to evaluation mode
+   - Initialize gradient storage G = []
+   - Set device (CPU or GPU)
+
+2. FOR each batch (X_batch, y_batch) in DataLoader(D):
+   
+   a. FORWARD PASS:
+      - Set X_batch.requires_grad = True  // Enable gradient computation
+      - outputs = M(X_batch)              // Forward propagation
+      - loss = CrossEntropyLoss(outputs, y_batch)
+   
+   b. BACKWARD PASS:
+      - loss.backward()                    // Compute ∂L/∂X using autograd
+      - gradients = X_batch.grad          // Extract input gradients
+      - G.append(gradients)               // Store for all samples
+   
+   c. CLEANUP:
+      - X_batch.grad.zero_()              // Clear gradients
+
+3. AGGREGATE GRADIENTS:
+   - G_all = concatenate(G)               // Combine all batches
+   - N = number of samples in G_all
+
+4. COMPUTE FEATURE IMPORTANCE:
+   FOR each feature j = 1 to d:
+      I_j = (1/N) * Σ_{i=1}^{N} |G_all[i, j]|  // Average absolute gradient
+   
+5. RANK FEATURES:
+   - ranked_indices = argsort(I, descending=True)
+   - ranked_features = [F[i] for i in ranked_indices]
+   - ranked_importance = [I[i] for i in ranked_indices]
+
+6. RETURN:
+   - Feature importance scores I
+   - Ranked feature list (ranked_features, ranked_importance)
+
+KEY DIFFERENCES FROM STANDARD BACKPROPAGATION:
+    - Standard: Computes gradients w.r.t. model parameters (∂L/∂W, ∂L/∂b)
+    - Feature Attribution: Computes gradients w.r.t. inputs (∂L/∂X)
+    - Requires: X.requires_grad = True before forward pass
+    - Purpose: Understand feature influence, not optimize parameters
+
+MATHEMATICAL FOUNDATION:
+    - ∂L/∂x_j measures sensitivity of loss to feature j
+    - Large |∂L/∂x_j| → small change in x_j causes large change in L
+    - Average over dataset → robust importance measure
