@@ -42,11 +42,11 @@ wheels/
 
 # Large Data Files (DO NOT PUSH - Use Git LFS if needed)
 # Uncomment if you don't want to push data files
-# *.csv
-# train.csv
-# test.csv
-# train_processed.csv
-# test_processed.csv
+*.csv
+train.csv
+test.csv
+train_processed.csv
+test_processed.csv
 
 # LaTeX auxiliary files (DO NOT PUSH - Generated files)
 *.aux
